@@ -1384,6 +1384,51 @@ body.ini-travado { overflow:hidden; }
 @media (max-width:1100px) { .ini-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:640px) { .ini-kpis { grid-template-columns:minmax(0,1fr); } .ini-saud { font-size:23px; } .ini-hero { padding:22px; } .ini-hero-dir { text-align:left; } .ini-filtros input { width:100%; } }
 @media print { .ini-acoes, .ini-filtros { display:none !important; } }
+
+/* ══ Aviso "mostrar mais linhas" ══ */
+td.lim-aviso { background:#fffbeb !important; color:#92400e; font-size:12px; padding:12px 14px !important; }
+td.lim-aviso { text-align:left; }
+td.lim-aviso > span:first-child { margin-right:14px; }
+.lim-btns { display:inline-flex; gap:8px; vertical-align:middle; }
+
+/* ══ Separar por dia ══ */
+.gd-bar { margin:4px 0 12px; }
+.gd-bar-in { display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:10px 14px; background:#faf9f7; border:1px solid #f1efed; border-radius:10px; }
+.gd-lbl { display:flex; align-items:center; gap:8px; margin:0; font-size:12px; font-weight:700; color:#57534e; white-space:nowrap; text-transform:none; letter-spacing:0; }
+.gd-lbl select { width:auto !important; margin:0 !important; padding:6px 10px; font-size:13px; font-weight:600; border:1.5px solid #e7e5e4; border-radius:7px; background:#fff; }
+.gd-acoes { display:flex; gap:6px; }
+.gd-acoes .btn[disabled] { opacity:.45; cursor:default; }
+.gd-resumo { margin-left:auto; font-size:12px; color:#78716c; }
+.gd-resumo b { color:#1f2937; font-family:'DM Mono',monospace; font-weight:600; }
+tr.gd-head { cursor:pointer; user-select:none; }
+tr.gd-head > td { background:#f5f4f2 !important; border-top:1px solid #e7e5e4; border-bottom:1px solid #e7e5e4; padding:9px 14px !important; }
+tr.gd-head:hover > td { background:#fff1e6 !important; }
+.gd-h { display:flex; align-items:center; gap:18px; flex-wrap:wrap; position:sticky; left:14px; width:max-content; max-width:calc(100vw - 340px); }
+.gd-esq, .gd-dir { display:flex; align-items:center; gap:10px; }
+.gd-dir { padding-left:16px; border-left:1px solid #e7e5e4; }
+.gd-chev { display:inline-flex; width:18px; height:18px; align-items:center; justify-content:center; border-radius:5px; background:#fff; border:1px solid #e7e5e4; color:#ea580c; font-size:11px; transition:transform .15s; }
+tr.gd-fechado .gd-chev { transform:rotate(-90deg); }
+.gd-data { font-family:'DM Mono',monospace; font-weight:600; font-size:13px; color:#1f2937; }
+.gd-sem { font-size:12px; color:#78716c; }
+.gd-tag { font-size:10px; font-weight:700; padding:2px 8px; border-radius:20px; background:#e7e5e4; color:#57534e; text-transform:uppercase; letter-spacing:.4px; }
+.gd-tag.gd-hoje { background:#ea580c; color:#fff; }
+.gd-qtd { font-size:12px; color:#78716c; }
+.gd-st { font-size:11px; font-weight:600; padding:2px 9px; border-radius:20px; }
+.gd-st-ok { background:#dcfce7; color:#166534; }
+.gd-st-ab { background:#fef3c7; color:#92400e; }
+.gd-tot { font-family:'DM Mono',monospace; font-weight:700; font-size:13px; color:#1f2937; }
+@media print { .gd-bar, .gd-chev { display:none !important; } }
+
+/* ══ Classificar pelo cabeçalho ══ */
+th.gs-th { cursor:pointer; user-select:none; white-space:nowrap; }
+th.gs-th:hover { color:var(--accent); }
+th.gs-th::after { content:'⇅'; margin-left:5px; font-size:10px; opacity:.35; }
+th.gs-th:hover::after { opacity:.7; }
+th.gs-th.gs-asc::after { content:'▲'; opacity:1; color:var(--accent); font-size:9px; }
+th.gs-th.gs-desc::after { content:'▼'; opacity:1; color:var(--accent); font-size:9px; }
+.ef-th-hint { color:#d6d3d1 !important; font-size:10px !important; margin-left:4px !important; }
+.ef-th-text:hover .ef-th-hint { color:var(--accent) !important; }
+@media print { th.gs-th::after, .ef-th-hint { display:none !important; } }
 </style>
 </head>
 <body>
@@ -1783,6 +1828,7 @@ body.ini-travado { overflow:hidden; }
           </div>
           <div style="align-self:flex-end"><button class="btn btn-secondary" onclick="clearLancamentoFiltros()">Limpar Filtros</button></div>
         </div>
+        <div class="gd-bar" id="gd-bar-lancamentos"></div>
         <div class="table-scroll"><table><thead><tr id="th-lancamentos-row">
           <th>Data Competência</th><th>Despesas/Fornecedor</th><th>Item</th><th>Categoria</th><th>Valor</th><th>Parcelas</th>
           <th>Prev. Pgto</th><th>Lead Time</th><th>NF</th><th>Financeiro</th><th>Pago</th><th>Ações</th>
@@ -2213,6 +2259,7 @@ body.ini-travado { overflow:hidden; }
           </div>
           <div style="align-self:flex-end"><button class="btn btn-secondary" onclick="clearLancReceberFiltros()">Limpar</button></div>
         </div>
+        <div class="gd-bar" id="gd-bar-lancreceber"></div>
         <div class="table-scroll"><table><thead><tr id="th-lancreceber-row">
           <th>Data da Competência</th><th>Cliente</th><th>Produto</th><th>Categoria</th><th>Valor</th><th>Parcelas</th>
           <th>Prev. Receb.</th><th>NF</th><th>Financeiro</th><th>Recebido</th><th>Ações</th>
@@ -5613,9 +5660,9 @@ async function sbFetchTodos(table, params, ordem) {
   while (true) {
     const lote = await sbFetch(table, 'GET', null, `?${base}${ord}&limit=${lim}&offset=${off}`);
     if (lote === null) return off === 0 ? null : all;
+    if (!lote.length) break;
     all = all.concat(lote);
-    if (lote.length < lim) break;
-    off += lim;
+    off += lote.length;   // anda pelo tamanho real da página (o servidor pode limitar abaixo de 1000)
   }
   return all;
 }
@@ -5641,22 +5688,33 @@ async function fetchAll(table, order='', filtroForcado) {
   }
   if (!primeira || primeira.length === 0) return [];
   let all = primeira;
-  if (primeira.length < limit) return all;
-
-  let offset = limit;
+  // [CORREÇÃO 1000 LINHAS] O servidor pode entregar menos linhas por página do
+  // que o pedido (limite "max rows" do Supabase). Antes, uma página com menos de
+  // 1000 linhas era tratada como a última e o restante sumia da tela. Agora o
+  // tamanho real da página é medido e só paramos quando vem uma página vazia.
+  let passo = primeira.length;
+  if (passo < limit && passo % 50 !== 0) return all;   // página "quebrada" = acabou de verdade
+  if (passo < limit) {
+    const prova = await pagina(passo);
+    if (prova === null) throw new Error(`Falha ao carregar ${table} (página incompleta).`);
+    if (prova.length === 0) return all;
+    all = all.concat(prova);
+    if (prova.length < passo) return all;
+  }
+  let offset = all.length;
   while (true) {
     const offs = [];
-    for (let i = 0; i < PARALELO; i++) offs.push(offset + i * limit);
+    for (let i = 0; i < PARALELO; i++) offs.push(offset + i * passo);
     const lotes = await Promise.all(offs.map(pagina));
     let acabou = false;
     for (const lote of lotes) {
       if (lote === null) throw new Error(`Falha ao carregar ${table} (página incompleta).`);
       if (lote.length === 0) { acabou = true; break; }
       all = all.concat(lote);
-      if (lote.length < limit) { acabou = true; break; }
+      if (lote.length < passo) { acabou = true; break; }
     }
     if (acabou) break;
-    offset += PARALELO * limit;
+    offset += PARALELO * passo;
   }
   return all;
 }
@@ -5800,12 +5858,10 @@ function uid() { return Date.now().toString(36) + Math.random().toString(36).sli
 // Para ver mais, use os filtros da própria tela — ou aumente este número.
 const LIMITE_LINHAS = 500;
 function _cortarLista(list, colspan) {
-  if (list.length <= LIMITE_LINHAS) return { itens: list, aviso: '' };
-  return {
-    itens: list.slice(0, LIMITE_LINHAS),
-    aviso: `<tr><td colspan="${colspan}" style="text-align:center;padding:14px;background:#fffbeb;color:#92400e;font-size:12px">
-      Mostrando as ${LIMITE_LINHAS} primeiras de <strong>${list.length}</strong> linhas. Use os filtros acima para refinar a busca.</td></tr>`
-  };
+  const lim = (typeof _limiteAtual === 'function') ? _limiteAtual() : LIMITE_LINHAS;
+  if (list.length <= lim) return { itens: list, aviso: '' };
+  const itens = list.slice(0, lim);
+  return { itens, aviso: _avisoMaisLinhas(itens.length, list.length, colspan) };
 }
 
 // ══════════════════════════════════════════
@@ -5983,6 +6039,7 @@ function showPage(p) {
   const pg = document.getElementById('page-' + p);
   if(pg) pg.classList.add('active');
   if (typeof event !== 'undefined' && event && event.currentTarget) event.currentTarget.classList.add('active');
+  if (p !== _paginaAtual && typeof _limPag !== 'undefined') delete _limPag[p];
   _paginaAtual = p;
   if (p === 'dashboard')    { renderFraseDoDia(); carregarDreMetas().then(carregarVarEstoque).then(carregarDreGrupoClasses).then(renderDashboard); setTimeout(loadMetaInputs, 100); }
   if (p === 'lancamentos')    renderLancamentos();
@@ -7387,7 +7444,7 @@ async function _nfeAcharDuplicadoTodos(nfe, fornId) {
     }
     const numNorm = String(nfe.numero || '').replace(/^0+/, '');
     if (fornId && numNorm) {
-      const r = await sbFetch('lancamentos', 'GET', null, `?${campos}&forn=eq.${encodeURIComponent(fornId)}`);
+      const r = await sbFetchTodos('lancamentos', `${campos}&forn=eq.${encodeURIComponent(fornId)}`);
       if (Array.isArray(r)) {
         const achou = r.find(l => String(l.nf || '').replace(/\D/g, '').replace(/^0+/, '') === numNorm);
         if (achou) return achou;
@@ -7699,10 +7756,9 @@ function renderLancamentos() {
   ];
   list = efMount('lancamentos','th-lancamentos-row',colsLanc,list,renderLancamentos);
 
-  if(!list.length) { tb.innerHTML='<tr><td colspan="12" class="empty-state">Nenhum lançamento encontrado.</td></tr>'; return; }
+  if(!list.length) { const _gb = document.getElementById('gd-bar-lancamentos'); if (_gb) _gb.innerHTML = ''; tb.innerHTML='<tr><td colspan="12" class="empty-state">Nenhum lançamento encontrado.</td></tr>'; return; }
 
-  const _c = _cortarLista(list, 12);
-  tb.innerHTML = _c.aviso + _c.itens.map(l => {
+  const _linhaLanc = l => {
     const refDate = l.dtprev || today();
     const lt = diffDias(l.dtcompra, refDate);
     const ltClass = lt > 30 ? 'lead-time-warn' : 'lead-time-ok';
@@ -7728,7 +7784,8 @@ function renderLancamentos() {
         <button class="btn btn-danger btn-sm" onclick="deleteLancamento('${l.id}')">Excluir</button>`}
       </td>
     </tr>`;
-  }).join('');
+  };
+  tb.innerHTML = gdMontar('lancamentos', list, 12, _linhaLanc);
 }
 
 function clearLancamentoFiltros() {
@@ -8015,10 +8072,10 @@ function efHeaderRow(tableKey, cols) {
   return cols.map(c => {
     if (c.noFilter) return `<th>${c.label}</th>`;
     const sorted = st.sortKey === c.key;
-    const arrow = sorted ? `<span class="ef-th-arrow">${st.sortDir === 1 ? '▲' : '▼'}</span>` : '';
+    const arrow = sorted ? `<span class="ef-th-arrow">${st.sortDir === 1 ? '▲' : '▼'}</span>` : '<span class="ef-th-arrow ef-th-hint">⇅</span>';
     const isFiltered = st.active[c.key] && st.active[c.key].size > 0;
     return `<th class="ef-th"><div class="ef-th-inner">
-        <span class="ef-th-text" onclick="efToggleSort('${tableKey}','${c.key}')">${c.label}${arrow}</span>
+        <span class="ef-th-text" title="Clique para classificar" onclick="efToggleSort('${tableKey}','${c.key}')">${c.label}${arrow}</span>
         <span class="ef-th-icon${isFiltered ? ' ef-active' : ''}" onclick="efOpenFilter(event,'${tableKey}','${c.key}')">▾</span>
       </div></th>`;
   }).join('');
@@ -8085,7 +8142,7 @@ function efAplicarColunasOcultas() {
       const n = i + 1;
       seletores.push(`#${ctx.theadId} > th:nth-child(${n})`);
       // As linhas de aviso/"nenhum registro" usam colspan e ficam intactas.
-      if (tbody && tbody.id) seletores.push(`#${tbody.id} > tr > td:nth-child(${n})`);
+      if (tbody && tbody.id) seletores.push(`#${tbody.id} > tr:not(.gd-head):not(.gs-fixa) > td:nth-child(${n})`);
     });
   });
   el.textContent = seletores.length ? seletores.join(',') + '{display:none !important;}' : '';
@@ -9839,8 +9896,7 @@ async function prBuscarTodos(tabela, query) {
     const lote = await sbFetch(tabela, 'GET', null, `?${query}&limit=${lim}&offset=${off}`);
     if (!lote || !lote.length) break;
     all = all.concat(lote);
-    if (lote.length < lim) break;
-    off += lim;
+    off += lote.length;
   }
   return all;
 }
@@ -11717,9 +11773,8 @@ function renderLancReceber() {
   ];
   list = efMount('lancreceber','th-lancreceber-row',colsLR,list,renderLancReceber);
   window._pdfLists = window._pdfLists || {}; window._pdfLists.lancreceber = list.slice();
-  if(!list.length){ tb.innerHTML='<tr><td colspan="11" class="empty-state">Nenhum lançamento encontrado.</td></tr>'; return; }
-  const _c = _cortarLista(list, 11);
-  tb.innerHTML = _c.aviso + _c.itens.map(l=>{
+  if(!list.length){ const _gb = document.getElementById('gd-bar-lancreceber'); if (_gb) _gb.innerHTML = ''; tb.innerHTML='<tr><td colspan="11" class="empty-state">Nenhum lançamento encontrado.</td></tr>'; return; }
+  const _linhaLR = l=>{
     const finBadge=l.financeiro==='sim'?'<span class="badge badge-green">Sim</span>':'<span class="badge badge-red">Não</span>';
     const recBadge=l.recebido==='sim'?'<span class="badge badge-green">Recebido</span>':'<span class="badge badge-yellow">Pendente</span>';
     const prodObj = l.prod ? db.prodvenda.find(x=>x.id===l.prod) : null;
@@ -11741,7 +11796,8 @@ function renderLancReceber() {
         <button class="btn btn-sm" style="background:#2563eb;color:#fff" onclick="abrirReposicaoPedido('${l.id}')" title="Computar como reposição de material">🔄 Reposição</button>
         <button class="btn btn-danger btn-sm" onclick="deleteLancReceber('${l.id}')">Excluir</button>
       </td></tr>`;
-  }).join('');
+  };
+  tb.innerHTML = gdMontar('lancreceber', list, 11, _linhaLR);
 }
 function clearLancReceberFiltros() {
   ['lrf-mes','lrf-ano','lrf-cliente','lrf-recebido','lrf-categoria','lrf-data','lrf-data-de','lrf-data-ate','lrf-valor-min','lrf-valor-max','lrf-nf','lrf-tipodoc'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
@@ -19791,12 +19847,9 @@ function renderCobranca() {
         <span class="cob-dia-nome">${titulo}</span>
         <span class="cob-dia-meta">${itens.length} cobrança(s) · ${fmtBRL(soma)}</span>
       </div></td></tr>`;
-    itens.forEach(p => { if (desenhadas++ < LIMITE_LINHAS) html += _linhaCobranca(p, hoje); });
+    itens.forEach(p => { if (desenhadas++ < _limiteAtual()) html += _linhaCobranca(p, hoje); });
   });
-  if (desenhadas > LIMITE_LINHAS) {
-    html += `<tr><td colspan="12" style="text-align:center;padding:14px;background:#fffbeb;color:#92400e;font-size:12px">
-      Mostrando as ${LIMITE_LINHAS} primeiras de <strong>${desenhadas}</strong> linhas. Use os filtros acima para refinar.</td></tr>`;
-  }
+  if (desenhadas > _limiteAtual()) html += _avisoMaisLinhas(_limiteAtual(), desenhadas, 12);
   tb.innerHTML = html;
 }
 
@@ -20766,7 +20819,8 @@ function renderAuditoria(repopular) {
     return;
   }
   const rotulo = { POST: 'CRIOU', PATCH: 'ALTEROU', DELETE: 'EXCLUIU' };
-  tb.innerHTML = lista.slice(0, LIMITE_LINHAS).map(r => {
+  const _limAud = _limiteAtual();
+  tb.innerHTML = lista.slice(0, _limAud).map(r => {
     const d = new Date(r.ts);
     const quando = isNaN(d) ? esc(r.ts)
       : `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
@@ -20784,10 +20838,7 @@ function renderAuditoria(repopular) {
               : `<span style="font-size:11px;color:#a8a29e" title="Registro feito antes desta função existir (sem cópia dos dados)">—</span>`)}
         <button class="btn btn-danger btn-sm" title="Excluir este registro da auditoria" onclick="excluirRegistroAuditoria('${esc(r.id)}')">Excluir</button></td>
     </tr>`;
-  }).join('') + (lista.length > LIMITE_LINHAS
-    ? `<tr><td colspan="7" style="text-align:center;padding:14px;background:#fffbeb;color:#92400e;font-size:12px">
-         Mostrando os ${LIMITE_LINHAS} mais recentes de <strong>${lista.length}</strong>. Use os filtros para refinar.</td></tr>`
-    : '');
+  }).join('') + (lista.length > _limAud ? _avisoMaisLinhas(_limAud, lista.length, 7) : '');
 }
 
 // ── Desfazer uma ação registrada ──────────────────────────────────────
@@ -21424,7 +21475,7 @@ new MutationObserver(muts => muts.forEach(m => {
 // deleteLancamento, deleteLancReceber), então nada é duplicado no banco.
 // ══════════════════════════════════════════════════════════
 const INI_NOME = 'Rubens';           // nome usado na saudação
-const INI_MAX_LINHAS = 200;          // linhas exibidas por vez na tabela
+let INI_MAX_LINHAS = 200;            // linhas exibidas por vez na tabela (botão "Mostrar todas" libera o resto)
 let _iniAba = null;                  // 'atrasadas' | 'pagar' | 'receber'
 let _iniUltimoDia = '';
 
@@ -21679,7 +21730,7 @@ function renderInicio() {
   const links = [];
   if (vePag && _iniAba !== 'receber') links.push(`<button class="ini-link" onclick="iniIrPara('apagar')">Abrir Contas a Pagar →</button>`);
   if (veRec && _iniAba !== 'pagar') links.push(`<button class="ini-link" onclick="iniIrPara('areceber')">Abrir Contas a Receber →</button>`);
-  elRod.innerHTML = `<span>${lista.length > INI_MAX_LINHAS ? `Mostrando ${mostrando} de ${lista.length} contas` : `${lista.length} conta${lista.length !== 1 ? 's' : ''}`} · Total: <b>${fmtBRL(total)}</b></span><span style="display:flex;gap:14px">${links.join('')}</span>`;
+  elRod.innerHTML = `<span>${lista.length > INI_MAX_LINHAS ? `Mostrando ${mostrando} de ${lista.length} contas <button class="ini-link" onclick="INI_MAX_LINHAS=Infinity;renderInicio()">Mostrar todas</button>` : `${lista.length} conta${lista.length !== 1 ? 's' : ''}`} · Total: <b>${fmtBRL(total)}</b></span><span style="display:flex;gap:14px">${links.join('')}</span>`;
 }
 
 // ── Excluir ──
@@ -21719,6 +21770,313 @@ async function iniExcluirExec(tipo, lancId, parcIdx, modo) {
   if (typeof orig !== 'function') return;
   window[nome] = function () { const r = orig.apply(this, arguments); _iniAgendar(); return r; };
 });
+</script>
+<script>
+// ══════════════════════════════════════════════════════════
+// LINHAS OCULTAS → "Mostrar mais"
+// As tabelas desenham 500 linhas por vez (para não travar o navegador),
+// mas agora nada fica escondido: o aviso traz botões para mostrar mais
+// 500 linhas ou todas. A escolha vale para a tela aberta e volta ao
+// padrão quando o usuário troca de tela.
+// ══════════════════════════════════════════════════════════
+const _limPag = {};
+function _limiteAtual() { return _limPag[_paginaAtual] || LIMITE_LINHAS; }
+function _avisoMaisLinhas(mostradas, total, colspan) {
+  const resto = total - mostradas;
+  return `<tr class="gs-fixa"><td colspan="${colspan}" class="lim-aviso">
+      <span>Mostrando <b>${mostradas}</b> de <b>${total}</b> linhas — ainda há <b>${resto}</b> abaixo.</span>
+      <span class="lim-btns">
+        ${resto > LIMITE_LINHAS ? `<button class="btn btn-secondary btn-sm" onclick="mostrarMaisLinhas(false)">Mostrar mais ${LIMITE_LINHAS}</button>` : ''}
+        <button class="btn btn-primary btn-sm" onclick="mostrarMaisLinhas(true)">Mostrar todas (${total})</button>
+      </span></td></tr>`;
+}
+function mostrarMaisLinhas(todas) {
+  _limPag[_paginaAtual] = todas ? Infinity : _limiteAtual() + LIMITE_LINHAS;
+  renderPaginaAtual();
+}
+
+// ══════════════════════════════════════════════════════════
+// SEPARAR POR DIA — Lançamentos a Pagar e a Receber
+// Cada dia vira um cabeçalho com quantidade e totais; clicando nele os
+// lançamentos daquele dia são ocultados/mostrados. O modo (por data de
+// competência, por previsão ou sem separar) fica salvo no navegador.
+// ══════════════════════════════════════════════════════════
+const GD_KEY = 'mega_separar_por_dia';
+const _gdFechados = {};   // chave da tabela → Set de dias recolhidos
+const GD_CFG = {
+  lancamentos: {
+    titulo: 'lançamento', modos: { competencia: 'Data de competência', prev: 'Previsão de pagamento' },
+    data: { competencia: l => l.dtcompra || '', prev: l => l.dtprev || '' },
+    colKey: { competencia: 'dtcompra', prev: 'dtprev' },
+    quitado: l => l.pago === 'sim', rotQuitado: 'pago', rotAberto: 'pendente'
+  },
+  lancreceber: {
+    titulo: 'lançamento', modos: { competencia: 'Data de competência', prev: 'Previsão de recebimento' },
+    data: { competencia: l => l.dtvenda || l.dtcompra || '', prev: l => l.dtprev || '' },
+    colKey: { competencia: 'dtvenda', prev: 'dtprev' },
+    quitado: l => l.recebido === 'sim', rotQuitado: 'recebido', rotAberto: 'pendente'
+  }
+};
+function _gdPrefs() { try { return JSON.parse(localStorage.getItem(GD_KEY)) || {}; } catch (e) { return {}; } }
+function gdModo(chave) { const m = _gdPrefs()[chave]; return m || 'competencia'; }
+function gdSetModo(chave, modo) {
+  const p = _gdPrefs(); p[chave] = modo;
+  try { localStorage.setItem(GD_KEY, JSON.stringify(p)); } catch (e) {}
+  _gdFechados[chave] = new Set();
+  _gdRerender(chave);
+}
+function _gdSet(chave) { return _gdFechados[chave] || (_gdFechados[chave] = new Set()); }
+function _gdRerender(chave) { if (chave === 'lancamentos') renderLancamentos(); else if (chave === 'lancreceber') renderLancReceber(); }
+function gdToggle(chave, dia) { const s = _gdSet(chave); s.has(dia) ? s.delete(dia) : s.add(dia); _gdRerender(chave); }
+function gdTodos(chave, abrir) {
+  const s = _gdSet(chave); s.clear();
+  if (!abrir) (window._gdDiasAtuais && window._gdDiasAtuais[chave] || []).forEach(d => s.add(d));
+  _gdRerender(chave);
+}
+function _gdHoje() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function _gdRelativo(dia) {
+  const hoje = _gdHoje();
+  const n = Math.round((new Date(dia + 'T12:00:00') - new Date(hoje + 'T12:00:00')) / 86400000);
+  if (n === 0) return '<span class="gd-tag gd-hoje">Hoje</span>';
+  if (n === -1) return '<span class="gd-tag">Ontem</span>';
+  if (n === 1) return '<span class="gd-tag">Amanhã</span>';
+  return '';
+}
+
+// Monta o <tbody> (agrupado ou não) e a barra de opções acima da tabela.
+function gdMontar(chave, list, colspan, linhaFn) {
+  const cfg = GD_CFG[chave];
+  const modo = gdModo(chave);
+  const bar = document.getElementById('gd-bar-' + chave);
+  const lim = _limiteAtual();
+
+  if (modo === 'nenhum' || !cfg) {
+    if (bar) bar.innerHTML = _gdBarra(chave, cfg, modo, null, list);
+    const itens = list.slice(0, lim);
+    return itens.map(linhaFn).join('') + (list.length > lim ? _avisoMaisLinhas(itens.length, list.length, colspan) : '');
+  }
+
+  // Agrupa preservando a ordem da lista (ordenação/filtros do cabeçalho)
+  const getData = cfg.data[modo];
+  const grupos = new Map();
+  list.forEach(l => { const d = getData(l) || ''; if (!grupos.has(d)) grupos.set(d, []); grupos.get(d).push(l); });
+  // Ordem dos dias: segue a coluna de data se o usuário classificou por ela; senão, mais recentes primeiro
+  const st = (typeof _efState === 'function') ? _efState(chave) : {};
+  const dir = (st.sortKey === cfg.colKey[modo]) ? st.sortDir : -1;
+  const dias = [...grupos.keys()].sort((a, b) => {
+    if (!a) return 1; if (!b) return -1;
+    return dir * a.localeCompare(b);
+  });
+  window._gdDiasAtuais = window._gdDiasAtuais || {};
+  window._gdDiasAtuais[chave] = dias;
+  if (bar) bar.innerHTML = _gdBarra(chave, cfg, modo, dias, list);
+
+  const fechados = _gdSet(chave);
+  let html = '', desenhadas = 0, cortou = false;
+  for (const dia of dias) {
+    const itens = grupos.get(dia);
+    const total = itens.reduce((s, l) => s + (parseFloat(l.valor) || 0), 0);
+    const quit = itens.filter(cfg.quitado);
+    const totQuit = quit.reduce((s, l) => s + (parseFloat(l.valor) || 0), 0);
+    const aberto = total - totQuit;
+    const fechado = fechados.has(dia);
+    const _sem = dia ? new Date(dia + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'long' }) : '';
+    const semana = _sem ? _sem.charAt(0).toUpperCase() + _sem.slice(1) : '';
+    const status = !quit.length ? `<span class="gd-st gd-st-ab">${fmtBRL(aberto)} ${cfg.rotAberto}</span>`
+      : (quit.length === itens.length ? `<span class="gd-st gd-st-ok">✓ tudo ${cfg.rotQuitado}</span>`
+        : `<span class="gd-st gd-st-ab">${fmtBRL(aberto)} ${cfg.rotAberto}</span>`);
+    html += `<tr class="gd-head${fechado ? ' gd-fechado' : ''}" onclick="gdToggle('${chave}','${dia}')" title="Clique para ${fechado ? 'mostrar' : 'ocultar'} os lançamentos deste dia">
+      <td colspan="${colspan}"><div class="gd-h">
+        <span class="gd-esq"><span class="gd-chev">▾</span>
+          <span class="gd-data">${dia ? fmtDate(dia) : 'Sem data'}</span>
+          ${semana ? `<span class="gd-sem">${semana}</span>` : ''}${dia ? _gdRelativo(dia) : ''}
+        </span>
+        <span class="gd-dir">
+          <span class="gd-tot">${fmtBRL(total)}</span>
+          <span class="gd-qtd">${itens.length} ${cfg.titulo}${itens.length !== 1 ? 's' : ''}</span>
+          ${status}
+        </span>
+      </div></td></tr>`;
+    if (fechado) continue;
+    for (const l of itens) {
+      if (desenhadas >= lim) { cortou = true; break; }
+      html += linhaFn(l); desenhadas++;
+    }
+    if (cortou) break;
+  }
+  if (cortou) html += _avisoMaisLinhas(desenhadas, list.length, colspan);
+  return html;
+}
+
+function _gdBarra(chave, cfg, modo, dias, list) {
+  const opts = Object.entries(cfg ? cfg.modos : {}).map(([k, v]) => `<option value="${k}"${modo === k ? ' selected' : ''}>${v}</option>`).join('')
+    + `<option value="nenhum"${modo === 'nenhum' ? ' selected' : ''}>Não separar (lista corrida)</option>`;
+  const total = list.reduce((s, l) => s + (parseFloat(l.valor) || 0), 0);
+  const fech = _gdSet(chave).size;
+  return `<div class="gd-bar-in">
+      <label class="gd-lbl">📅 Separar por dia
+        <select onchange="gdSetModo('${chave}', this.value)">${opts}</select>
+      </label>
+      ${dias ? `<span class="gd-acoes">
+        <button class="btn btn-secondary btn-sm" onclick="gdTodos('${chave}', true)"${fech ? '' : ' disabled'}>⊞ Expandir todos</button>
+        <button class="btn btn-secondary btn-sm" onclick="gdTodos('${chave}', false)"${fech === dias.length ? ' disabled' : ''}>⊟ Recolher todos</button>
+      </span>` : ''}
+      <span class="gd-resumo">${dias ? `<b>${dias.length}</b> dia${dias.length !== 1 ? 's' : ''} · ` : ''}<b>${list.length}</b> lançamento${list.length !== 1 ? 's' : ''} · Total <b>${fmtBRL(total)}</b></span>
+    </div>`;
+}
+
+// ══════════════════════════════════════════════════════════
+// CLASSIFICAR EM QUALQUER CABEÇALHO
+// As tabelas principais já classificam pelo cabeçalho (com o filtro ▾).
+// Para todas as demais tabelas do sistema, este bloco torna o cabeçalho
+// clicável: 1º clique = crescente, 2º = decrescente, 3º = ordem original.
+// Entende datas (dd/mm/aaaa), valores em R$, números e texto. Em tabelas
+// com linhas de agrupamento (ex.: dias/meses), classifica dentro de cada grupo.
+// Demonstrativos (DRE, DFC, fluxo, metas) ficam de fora: lá a ordem das
+// linhas é a própria estrutura do relatório.
+// ══════════════════════════════════════════════════════════
+const GS_EXCLUIR = '.dfc-table, .estq-tbl, .rel-kpi-tbl, #tabela-metas-dre, .dre-det-table, .gs-off';
+const _gsEstado = new Map();
+let _gsAplicando = false;
+
+function _gsChave(table) {
+  const tb = table.querySelector('tbody[id]');
+  const host = table.id || (tb && tb.id) || ((table.closest('[id]') || {}).id || '');
+  const ths = [...table.tHead.rows[0].cells].map(t => t.textContent.trim()).join('|');
+  return host + '::' + ths;
+}
+function _gsTabelaOk(table) {
+  if (!table || !table.tHead || table.tHead.rows.length !== 1) return false;
+  if (!table.closest('#app')) return false;
+  if (table.matches(GS_EXCLUIR)) return false;
+  if (table.tHead.querySelector('th.ef-th')) return false;   // já tem classificação própria
+  return true;
+}
+function _gsThOk(th) {
+  if (th.colSpan > 1) return false;
+  if (th.querySelector('input, select, button')) return false;
+  const t = th.textContent.trim().toLowerCase();
+  return !!t && t !== 'ações' && t !== 'ação' && t !== 'acoes';
+}
+function _gsColIndex(th) {
+  let idx = 0;
+  for (const c of th.parentElement.cells) { if (c === th) return idx; idx += c.colSpan || 1; }
+  return -1;
+}
+function _gsCelula(tr, idx) {
+  let pos = 0;
+  for (const c of tr.cells) { const span = c.colSpan || 1; if (idx >= pos && idx < pos + span) return c; pos += span; }
+  return null;
+}
+function _gsValor(td) {
+  if (!td) return { t: 3, v: null };
+  const raw = (td.dataset.sort != null ? td.dataset.sort : td.innerText || td.textContent || '').trim();
+  if (!raw || raw === '—' || raw === '-' || raw === '–') return { t: 3, v: null };
+  let m = raw.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+  if (m) return { t: 0, v: `${m[3]}-${m[2]}-${m[1]}` };
+  m = raw.match(/^(\d{2})\/(\d{4})$/);
+  if (m) return { t: 0, v: `${m[2]}-${m[1]}` };
+  m = raw.replace(/\s/g, '').match(/^(-)?(?:R\$)?(-)?(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+))?(%|x|d)?$/i)
+    || raw.replace(/\s/g, '').match(/^(-)?(?:R\$)?(-)?(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+))?/i);
+  if (m) {
+    const n = parseFloat(m[3].replace(/\./g, '') + (m[4] ? '.' + m[4] : '')) * ((m[1] || m[2]) ? -1 : 1);
+    if (!isNaN(n)) return { t: 1, v: n };
+  }
+  return { t: 2, v: raw.toLowerCase() };
+}
+function _gsLinhaDados(tr) {
+  return !tr.classList.contains('gs-fixa') && !tr.classList.contains('gd-head') && tr.cells.length > 1 && !tr.querySelector(':scope > td[colspan]');
+}
+function _gsOrdenarTabela(table, st) {
+  const idx = st.col;
+  [...table.tBodies].forEach(tbody => {
+    const rows = [...tbody.rows];
+    if (!rows.some(r => r._gsPos != null)) rows.forEach((r, i) => r._gsPos = i);
+    else rows.forEach((r, i) => { if (r._gsPos == null) r._gsPos = 100000 + i; });
+    // divide em blocos de linhas de dados separados por linhas de grupo/aviso
+    const blocos = []; let atual = null;
+    rows.forEach(r => {
+      if (_gsLinhaDados(r)) { if (!atual) { atual = []; blocos.push({ dados: atual }); } atual.push(r); }
+      else { atual = null; blocos.push({ fixa: r }); }
+    });
+    const frag = document.createDocumentFragment();
+    blocos.forEach(b => {
+      if (b.fixa) { frag.appendChild(b.fixa); return; }
+      let ord = b.dados.slice();
+      if (st.dir === 0) ord.sort((a, c) => a._gsPos - c._gsPos);
+      else {
+        const vals = new Map(ord.map(r => [r, _gsValor(_gsCelula(r, idx))]));
+        ord.sort((a, c) => {
+          const x = vals.get(a), y = vals.get(c);
+          if (x.t === 3 || y.t === 3) return (x.t === 3) - (y.t === 3) || a._gsPos - c._gsPos;  // vazios sempre no fim
+          if (x.t !== y.t) return (x.t - y.t) * st.dir;
+          const r = (x.t === 1) ? x.v - y.v : String(x.v).localeCompare(String(y.v), 'pt-BR', { numeric: true });
+          return (r * st.dir) || (a._gsPos - c._gsPos);
+        });
+      }
+      ord.forEach(r => frag.appendChild(r));
+    });
+    tbody.appendChild(frag);
+  });
+}
+function _gsMarcar(table) {
+  const st = _gsEstado.get(_gsChave(table));
+  [...table.tHead.rows[0].cells].forEach(th => {
+    if (!_gsThOk(th)) return;
+    th.classList.add('gs-th');
+    if (!th.title) th.title = 'Clique para classificar';
+    const ativo = st && st.dir !== 0 && _gsColIndex(th) === st.col;
+    th.classList.toggle('gs-asc', !!(ativo && st.dir === 1));
+    th.classList.toggle('gs-desc', !!(ativo && st.dir === -1));
+  });
+}
+function _gsVarrer() {
+  const app = document.getElementById('app'); if (!app) return;
+  _gsAplicando = true;
+  try {
+    app.querySelectorAll('table').forEach(table => {
+      if (!_gsTabelaOk(table)) return;
+      _gsMarcar(table);
+      const st = _gsEstado.get(_gsChave(table));
+      if (st && st.dir !== 0) {
+        const tb = table.tBodies[0];
+        // reaplica só se o corpo foi redesenhado desde a última ordenação
+        if (tb && tb._gsAssin !== tb.rows.length + ':' + (tb.rows[0] && tb.rows[0]._gsPos == null)) {
+          _gsOrdenarTabela(table, st);
+          tb._gsAssin = tb.rows.length + ':false';
+        }
+      }
+    });
+  } finally { _gsAplicando = false; if (_gsObs) _gsObs.takeRecords(); }
+}
+document.addEventListener('click', e => {
+  const th = e.target.closest('th');
+  if (!th || e.target.closest('input, select, button, a, .ef-th-icon')) return;
+  const table = th.closest('table');
+  if (!th.parentElement || th.parentElement.parentElement !== table.tHead) return;
+  if (!_gsTabelaOk(table) || !_gsThOk(th)) return;
+  const chave = _gsChave(table);
+  const col = _gsColIndex(th);
+  const ant = _gsEstado.get(chave);
+  let dir = 1;
+  if (ant && ant.col === col) dir = ant.dir === 1 ? -1 : (ant.dir === -1 ? 0 : 1);
+  const st = { col, dir };
+  _gsEstado.set(chave, st);
+  _gsAplicando = true;
+  try { _gsOrdenarTabela(table, st); _gsMarcar(table); if (table.tBodies[0]) table.tBodies[0]._gsAssin = table.tBodies[0].rows.length + ':false'; }
+  finally { _gsAplicando = false; if (_gsObs) _gsObs.takeRecords(); }
+});
+let _gsObs = null, _gsAgendado = false;
+(function () {
+  const app = document.getElementById('app'); if (!app) return;
+  _gsObs = new MutationObserver(() => {
+    if (_gsAplicando || _gsAgendado) return;
+    _gsAgendado = true;
+    requestAnimationFrame(() => { _gsAgendado = false; _gsVarrer(); });
+  });
+  _gsObs.observe(app, { childList: true, subtree: true });
+  _gsVarrer();
+})();
 </script>
 </body>
 </html>
