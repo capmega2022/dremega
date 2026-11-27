@@ -1293,6 +1293,97 @@ body.menu-oculto .sidebar { transform:translateX(-248px); }
 #page-lancreceber .flt-compacto input, #page-lancreceber .flt-compacto select, #page-lancreceber .flt-compacto .ef-combo-trigger { height:30px !important; min-height:30px !important; padding:4px 7px !important; font-size:12px !important; width:100% !important; box-sizing:border-box; }
 #page-lancamentos .flt-compacto > div:last-child, #page-lancreceber .flt-compacto > div:last-child { flex:0 0 auto !important; align-self:flex-end !important; }
 #page-lancamentos .flt-compacto > div:last-child .btn, #page-lancreceber .flt-compacto > div:last-child .btn { height:30px !important; padding:0 10px !important; font-size:12px !important; white-space:nowrap; }
+
+/* ══ TELA INICIAL (Início) — janela suspensa ══ */
+.ini-overlay { background:rgba(28,25,23,.55); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); z-index:190; }
+.ini-overlay.open { animation:iniFade .2s ease-out; }
+.ini-modal { width:1180px; max-width:96vw; max-height:92vh; padding:22px; background:var(--bg); border-radius:18px; position:relative;
+  box-shadow:0 30px 90px rgba(0,0,0,.35); animation:iniSobe .25s ease-out; }
+.ini-modal .ini-hero { margin-top:0; }
+.ini-modal .ini-painel { margin-bottom:0; }
+.ini-modal .table-scroll { max-height:42vh; overflow:auto; }
+.ini-fechar { position:absolute; top:34px; right:36px; z-index:5; width:34px; height:34px; border-radius:50%; border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.16); color:#fff; font-size:22px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .15s; }
+.ini-fechar:hover { background:rgba(255,255,255,.3); }
+.ini-modal .ini-hero-dir { padding-right:46px; }
+.ini-fim { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-top:16px; }
+.ini-chk { display:flex; align-items:center; gap:8px; font-size:12px; color:#78716c; cursor:pointer; margin:0; }
+.ini-chk input { width:auto; margin:0; accent-color:#ea580c; }
+body.ini-travado { overflow:hidden; }
+@keyframes iniFade { from { opacity:0; } to { opacity:1; } }
+@keyframes iniSobe { from { opacity:0; transform:translateY(14px) scale(.985); } to { opacity:1; transform:none; } }
+.ini-hero { position:relative; overflow:hidden; border-radius:16px; padding:28px 32px; margin-bottom:20px; color:#fff;
+  background:linear-gradient(120deg,#ea580c 0%,#c2410c 45%,#7c2d12 100%); box-shadow:0 10px 30px rgba(124,45,18,.22);
+  display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+.ini-hero::after { content:''; position:absolute; right:-80px; top:-80px; width:280px; height:280px; border-radius:50%; background:rgba(255,255,255,.07); pointer-events:none; }
+.ini-hero::before { content:''; position:absolute; right:120px; bottom:-120px; width:220px; height:220px; border-radius:50%; background:rgba(255,255,255,.05); pointer-events:none; }
+.ini-saud { font-family:'Sora',sans-serif; font-size:30px; font-weight:700; letter-spacing:-.5px; line-height:1.15; }
+.ini-saud-ico { margin-right:8px; }
+.ini-data { font-size:13px; opacity:.85; margin-top:6px; }
+.ini-resumo { font-size:14px; margin-top:14px; opacity:.95; max-width:620px; line-height:1.5; }
+.ini-resumo b { font-weight:700; }
+.ini-hero-dir { position:relative; z-index:1; text-align:right; min-width:200px; }
+.ini-relogio { font-family:'DM Mono',monospace; font-size:34px; font-weight:500; letter-spacing:1px; }
+.ini-saldo { margin-top:10px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.22); border-radius:10px; padding:10px 14px; display:inline-block; text-align:left; }
+.ini-saldo-lbl { font-size:10px; text-transform:uppercase; letter-spacing:.7px; opacity:.85; font-weight:600; }
+.ini-saldo-val { font-family:'DM Mono',monospace; font-size:18px; font-weight:600; margin-top:2px; }
+.ini-hero-esq { position:relative; z-index:1; }
+
+.ini-kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin-bottom:20px; }
+.ini-kpi { background:#fff; border:1px solid var(--border); border-radius:12px; padding:18px 18px 16px; cursor:pointer; position:relative; overflow:hidden;
+  transition:transform .15s, box-shadow .15s, border-color .15s; box-shadow:0 1px 4px rgba(26,62,122,.06); }
+.ini-kpi:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(0,0,0,.08); }
+.ini-kpi::before { content:''; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--k,#ea580c); }
+.ini-kpi.sel { border-color:var(--k,#ea580c); box-shadow:0 0 0 2px color-mix(in srgb, var(--k,#ea580c) 18%, transparent); }
+.ini-kpi-top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.ini-kpi-lbl { font-size:11px; font-weight:700; letter-spacing:.6px; text-transform:uppercase; color:#78716c; }
+.ini-kpi-ico { width:34px; height:34px; border-radius:9px; display:flex; align-items:center; justify-content:center; background:var(--kb,#fff1e6); color:var(--k,#ea580c); flex-shrink:0; }
+.ini-kpi-ico svg { width:18px; height:18px; }
+.ini-kpi-val { font-family:'DM Mono',monospace; font-size:22px; font-weight:600; color:#1f2937; margin-top:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ini-kpi-sub { font-size:12px; color:#a8a29e; margin-top:4px; }
+.ini-kpi-sub b { color:#57534e; font-weight:600; }
+
+.ini-painel { background:#fff; border:1px solid var(--border); border-radius:12px; box-shadow:0 1px 4px rgba(26,62,122,.06); margin-bottom:20px; }
+.ini-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:14px 18px; border-bottom:1px solid #f1efed; }
+.ini-tabs { display:flex; gap:6px; background:#f5f4f2; padding:4px; border-radius:10px; flex-wrap:wrap; }
+.ini-tab { border:none; background:transparent; padding:8px 14px; border-radius:7px; font-size:13px; font-weight:600; color:#57534e; cursor:pointer; font-family:inherit; display:flex; align-items:center; gap:7px; }
+.ini-tab:hover { color:#1f2937; }
+.ini-tab.on { background:#fff; color:#1f2937; box-shadow:0 1px 3px rgba(0,0,0,.1); }
+.ini-tab .ini-cnt { font-size:11px; font-weight:700; padding:1px 7px; border-radius:20px; background:#e7e5e4; color:#57534e; }
+.ini-tab.on.t-atr .ini-cnt { background:#fee2e2; color:#991b1b; }
+.ini-tab.on.t-pag .ini-cnt { background:#ffedd5; color:#9a3412; }
+.ini-tab.on.t-rec .ini-cnt { background:#dcfce7; color:#166534; }
+.ini-filtros { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.ini-filtros select, .ini-filtros input { width:auto !important; margin:0 !important; padding:7px 10px; font-size:13px; border:1.5px solid #e7e5e4; border-radius:7px; background:#fff; color:#1f2937; font-family:inherit; }
+.ini-filtros input { width:230px !important; }
+.ini-tbl td { padding:10px 12px; }
+.ini-tbl tr:hover td { background:#fffaf6; }
+.ini-nome { font-weight:600; color:#1f2937; }
+.ini-sub { font-size:11px; color:#a8a29e; margin-top:2px; }
+.ini-val { font-family:'DM Mono',monospace; font-weight:600; white-space:nowrap; text-align:right; }
+.ini-tipo { display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:700; padding:3px 9px; border-radius:20px; white-space:nowrap; }
+.ini-tipo.pg { background:#ffedd5; color:#9a3412; }
+.ini-tipo.rc { background:#dcfce7; color:#166534; }
+.ini-acoes { display:flex; gap:6px; justify-content:flex-end; white-space:nowrap; }
+.ini-btn { border:1.5px solid #e7e5e4; background:#fff; color:#57534e; border-radius:7px; padding:5px 10px; font-size:12px; font-weight:600; cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; gap:5px; transition:all .12s; }
+.ini-btn svg { width:13px; height:13px; }
+.ini-btn:hover { border-color:#ea580c; color:#ea580c; }
+.ini-btn.ok:hover { border-color:#16a34a; color:#16a34a; }
+.ini-btn.del { color:#dc2626; border-color:#fecaca; }
+.ini-btn.del:hover { background:#fef2f2; border-color:#dc2626; }
+.ini-rodape { padding:12px 18px; font-size:12px; color:#a8a29e; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; border-top:1px solid #f1efed; }
+.ini-rodape b { color:#1f2937; font-family:'DM Mono',monospace; }
+.ini-vazio { padding:46px 20px; text-align:center; color:#a8a29e; font-size:14px; }
+.ini-vazio-ico { font-size:34px; margin-bottom:8px; }
+.ini-link { color:#ea580c; font-weight:600; cursor:pointer; background:none; border:none; font-size:12px; font-family:inherit; }
+.ini-link:hover { text-decoration:underline; }
+.ini-excl-opc { display:flex; flex-direction:column; gap:10px; margin-top:16px; }
+.ini-excl-opc button { text-align:left; padding:12px 14px; border-radius:9px; border:1.5px solid #e7e5e4; background:#fff; cursor:pointer; font-family:inherit; font-size:13px; color:#1f2937; }
+.ini-excl-opc button:hover { border-color:#dc2626; background:#fef2f2; }
+.ini-excl-opc button small { display:block; color:#a8a29e; font-size:12px; margin-top:2px; }
+@media (max-width:1100px) { .ini-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:640px) { .ini-kpis { grid-template-columns:minmax(0,1fr); } .ini-saud { font-size:23px; } .ini-hero { padding:22px; } .ini-hero-dir { text-align:left; } .ini-filtros input { width:100%; } }
+@media print { .ini-acoes, .ini-filtros { display:none !important; } }
 </style>
 </head>
 <body>
@@ -1348,6 +1439,10 @@ body.menu-oculto .sidebar { transform:translateX(-248px); }
     <nav class="nav">
       <div class="nav-label" style="margin-top:0">Visão Geral</div>
       <!-- Dashboard -->
+      <div class="nav-item" onclick="abrirInicio()" id="nav-inicio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Início
+      </div>
       <div class="nav-item active" onclick="showPage('dashboard')" id="nav-dashboard" style="margin-bottom:8px;">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
         Dashboard
@@ -3136,6 +3231,78 @@ body.menu-oculto .sidebar { transform:translateX(-248px); }
     </div>
 
     <!-- ══ DASHBOARD ══ -->
+    <!-- ══ INÍCIO (janela suspensa de boas-vindas) ══ -->
+    <div class="modal-overlay ini-overlay" id="modal-inicio" onclick="if(event.target===this)fecharInicio()">
+     <div class="modal ini-modal">
+      <button type="button" class="ini-fechar" data-fechar-x onclick="fecharInicio()" title="Fechar" aria-label="Fechar">&times;</button>
+      <div class="ini-hero">
+        <div class="ini-hero-esq">
+          <div class="ini-saud"><span class="ini-saud-ico" id="ini-saud-ico">👋</span><span id="ini-saud-txt">Olá, Rubens!</span></div>
+          <div class="ini-data" id="ini-data"></div>
+          <div class="ini-resumo" id="ini-resumo">Carregando o resumo financeiro…</div>
+        </div>
+        <div class="ini-hero-dir">
+          <div class="ini-relogio" id="ini-relogio">--:--</div>
+          <div class="ini-saldo" id="ini-saldo-box">
+            <div class="ini-saldo-lbl">Saldo previsto · próximos 30 dias</div>
+            <div class="ini-saldo-val" id="ini-saldo">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ini-kpis" id="ini-kpis"></div>
+
+      <div class="ini-painel">
+        <div class="ini-bar">
+          <div class="ini-tabs" id="ini-tabs"></div>
+          <div class="ini-filtros">
+            <select id="ini-f-tipo" onchange="renderInicio()" title="Tipo de conta">
+              <option value="">Pagar e Receber</option>
+              <option value="pagar">Só a Pagar</option>
+              <option value="receber">Só a Receber</option>
+            </select>
+            <select id="ini-f-periodo" onchange="renderInicio()" title="Vencimento">
+              <option value="hoje">Vencem hoje</option>
+              <option value="7">Próximos 7 dias</option>
+              <option value="30" selected>Próximos 30 dias</option>
+              <option value="mes">Este mês</option>
+              <option value="">Todas</option>
+            </select>
+            <input type="text" id="ini-f-busca" placeholder="🔍 Buscar nome, item ou NF…" oninput="renderInicio()" />
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="ini-tbl">
+            <thead><tr>
+              <th>Tipo</th><th>Fornecedor / Cliente</th><th>Parcela</th><th>Vencimento</th><th>Situação</th><th style="text-align:right">Valor</th><th style="text-align:right">Ações</th>
+            </tr></thead>
+            <tbody id="ini-tbody"></tbody>
+          </table>
+        </div>
+        <div class="ini-rodape" id="ini-rodape"></div>
+      </div>
+      <div class="ini-fim">
+        <label class="ini-chk"><input type="checkbox" id="ini-nao-abrir" onchange="iniPrefAbrir(this.checked)" /> Não abrir automaticamente ao entrar</label>
+        <button class="btn btn-primary" onclick="fecharInicio()">Ir para o sistema</button>
+      </div>
+     </div>
+    </div>
+
+    <!-- Modal: escolher como excluir uma conta parcelada -->
+    <div class="modal-overlay" id="modal-ini-excluir">
+      <div class="modal" style="width:440px;">
+        <div class="modal-title">Excluir conta</div>
+        <p style="font-size:13px;color:#57534e;" id="ini-excl-desc"></p>
+        <div class="ini-excl-opc">
+          <button onclick="iniExcluirConfirmar('parcela')">🧾 Excluir somente esta parcela<small id="ini-excl-sub-parc"></small></button>
+          <button onclick="iniExcluirConfirmar('tudo')">🗑️ Excluir o lançamento inteiro<small id="ini-excl-sub-tudo"></small></button>
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-top:18px;">
+          <button class="btn btn-secondary" onclick="closeModal('modal-ini-excluir')">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
     <div class="page active" id="page-dashboard">
       <div class="page-title">Dashboard <span class="empresa-tag"></span></div>
       <div class="page-sub">Indicadores e análise de desempenho</div>
@@ -15649,6 +15816,7 @@ async function initApp() {
   setTimeout(carregarJurosGlobal, 200);
   aplicarFiltrosPadraoMesAno();
   applyNavPermissions();
+  if (iniAbrirAoEntrar()) abrirInicio();
   // Backup automático diário: roda em segundo plano, sem travar a tela
   // nem avisar o usuário; só baixa algo se ainda não tiver rodado hoje.
   // Restrito ao usuário admin (outros perfis não disparam o backup).
@@ -21246,6 +21414,311 @@ document.querySelectorAll('.modal-overlay').forEach(garantirXModal);
 new MutationObserver(muts => muts.forEach(m => {
   if (m.type === 'attributes' && m.target.classList && m.target.classList.contains('modal-overlay') && m.target.classList.contains('open')) garantirXModal(m.target);
 })).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+</script>
+<script>
+// ══════════════════════════════════════════════════════════
+// TELA INICIAL — saudação + contas a pagar, a receber e atrasadas,
+// com editar / baixar / excluir direto daqui. Reaproveita as mesmas
+// funções das telas Contas a Pagar e Contas a Receber (editLancamento,
+// editLancReceber, marcarPago, marcarRecebido, excluirParcela,
+// deleteLancamento, deleteLancReceber), então nada é duplicado no banco.
+// ══════════════════════════════════════════════════════════
+const INI_NOME = 'Rubens';           // nome usado na saudação
+const INI_MAX_LINHAS = 200;          // linhas exibidas por vez na tabela
+let _iniAba = null;                  // 'atrasadas' | 'pagar' | 'receber'
+let _iniUltimoDia = '';
+
+// Data de hoje no fuso do computador (evita virar o dia às 21h por causa do UTC)
+function _iniHoje() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function _iniSomaDias(iso, n) {
+  const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function _iniDias(a, b) { return Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 86400000); }
+function _iniPode(p) {
+  if (typeof currentUser === 'undefined' || !currentUser) return true;
+  if (currentUser.role === 'admin') return true;
+  return (currentUser.pages || []).includes(p);
+}
+function _iniEsc(v) { return (typeof esc === 'function') ? esc(v == null ? '' : v) : String(v == null ? '' : v); }
+
+function iniSaudacao() {
+  const h = new Date().getHours();
+  if (h >= 5 && h < 12) return { txt: 'Bom dia', ico: '☀️' };
+  if (h >= 12 && h < 18) return { txt: 'Boa tarde', ico: '🌤️' };
+  return { txt: 'Boa noite', ico: '🌙' };
+}
+
+function iniAtualizarRelogio() {
+  const s = iniSaudacao();
+  const elT = document.getElementById('ini-saud-txt'); if (elT) elT.textContent = `${s.txt}, ${INI_NOME}!`;
+  const elI = document.getElementById('ini-saud-ico'); if (elI) elI.textContent = s.ico;
+  const agora = new Date();
+  const elR = document.getElementById('ini-relogio');
+  if (elR) elR.textContent = agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  const elD = document.getElementById('ini-data');
+  if (elD) { const t = agora.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); elD.textContent = t.charAt(0).toUpperCase() + t.slice(1); }
+  // virou o dia com a tela aberta → recalcula atrasadas
+  const hoje = _iniHoje();
+  if (_iniUltimoDia && _iniUltimoDia !== hoje && _iniAberto()) renderInicio();
+  _iniUltimoDia = hoje;
+}
+iniAtualizarRelogio();
+setInterval(iniAtualizarRelogio, 15000);
+
+// Monta as parcelas em aberto de pagar e receber num formato único
+function _iniDados() {
+  const vePag = _iniPode('apagar'), veRec = _iniPode('areceber');
+  const pag = (vePag && typeof getParcelas === 'function') ? getParcelas(false).map(p => ({
+    tipo: 'pagar', lancId: p.lancId, parcIdx: p.parcIdx, totalParc: p.totalParc, venc: p.venc, nf: p.nf || '',
+    nome: (p.forn ? getFornNome(p.forn) : '') || '—',
+    item: p.cartaoFatura ? (typeof ccRotuloFatura === 'function' ? ccRotuloFatura(p.cartaoFatura) : 'Fatura de cartão') : (p.prod ? getProdNome(p.prod) : ''),
+    valor: p.valParc || 0, saldo: p.valParc || 0, baixas: 0, cartaoFatura: p.cartaoFatura || ''
+  })) : [];
+  const rec = (veRec && typeof getParcelasReceber === 'function') ? getParcelasReceber(false).map(p => {
+    const b = (typeof cobTotalBaixas === 'function') ? (cobTotalBaixas(p.lancId, p.parcIdx) || 0) : 0;
+    return {
+      tipo: 'receber', lancId: p.lancId, parcIdx: p.parcIdx, totalParc: p.totalParc, venc: p.venc, nf: p.nf || '',
+      nome: (p.cliente ? getClienteNome(p.cliente) : '') || '—',
+      item: p.prod ? getProdVendaNome(p.prod) : '',
+      valor: p.valParc || 0, baixas: b, saldo: Math.max(0, (p.valParc || 0) - b), cartaoFatura: ''
+    };
+  }) : [];
+  return { vePag, veRec, pag, rec };
+}
+
+// ── Janela suspensa: abrir / fechar ──
+const INI_PREF_KEY = 'mega_inicio_nao_abrir';
+function _iniAberto() { const el = document.getElementById('modal-inicio'); return !!el && el.classList.contains('open'); }
+function iniAbrirAoEntrar() { try { return localStorage.getItem(INI_PREF_KEY) !== '1'; } catch (e) { return true; } }
+function iniPrefAbrir(naoAbrir) { try { naoAbrir ? localStorage.setItem(INI_PREF_KEY, '1') : localStorage.removeItem(INI_PREF_KEY); } catch (e) {} }
+function abrirInicio() {
+  const chk = document.getElementById('ini-nao-abrir'); if (chk) chk.checked = !iniAbrirAoEntrar();
+  _iniAba = null;
+  openModal('modal-inicio');
+  document.body.classList.add('ini-travado');
+  renderInicio();
+}
+function fecharInicio() { closeModal('modal-inicio'); document.body.classList.remove('ini-travado'); }
+function iniIrPara(p) { fecharInicio(); showPage(p); }
+
+function iniAbrirAba(aba, tipo) {
+  _iniAba = aba;
+  if (tipo !== undefined) { const t = document.getElementById('ini-f-tipo'); if (t) t.value = tipo; }
+  renderInicio();
+}
+
+let _iniTimer = null;
+function _iniAgendar() {
+  if (_iniTimer) clearTimeout(_iniTimer);
+  _iniTimer = setTimeout(() => { _iniTimer = null; if (_iniAberto()) renderInicio(); }, 60);
+}
+
+function renderInicio() {
+  if (!_iniAberto()) return;
+  if (typeof db === 'undefined' || !db || !db.lancamentos) return;
+  iniAtualizarRelogio();
+  const hoje = _iniHoje();
+  const em7 = _iniSomaDias(hoje, 7), em30 = _iniSomaDias(hoje, 30);
+  const { vePag, veRec, pag, rec } = _iniDados();
+  const soma = arr => arr.reduce((s, x) => s + (x.saldo || 0), 0);
+  const atrasada = x => x.venc && x.venc < hoje;
+  const aVencer = x => !x.venc || x.venc >= hoje;
+
+  const pagAtr = pag.filter(atrasada), recAtr = rec.filter(atrasada);
+  const pagAv = pag.filter(aVencer), recAv = rec.filter(aVencer);
+  const hojePag = pag.filter(x => x.venc === hoje), hojeRec = rec.filter(x => x.venc === hoje);
+  const ate = lim => x => x.venc && x.venc >= hoje && x.venc <= lim;
+
+  // ── Resumo no topo ──
+  const elRes = document.getElementById('ini-resumo');
+  if (!vePag && !veRec) {
+    elRes.innerHTML = 'Bem-vindo ao sistema. Use o menu ao lado para acessar suas telas.';
+  } else {
+    const nAtr = pagAtr.length + recAtr.length, nHoje = hojePag.length + hojeRec.length;
+    const partes = [];
+    if (nAtr) {
+      const det = [];
+      if (pagAtr.length) det.push(`${fmtBRL(soma(pagAtr))} a pagar`);
+      if (recAtr.length) det.push(`${fmtBRL(soma(recAtr))} a receber`);
+      partes.push(`Você tem <b>${nAtr} conta${nAtr > 1 ? 's' : ''} em atraso</b> (${det.join(' · ')})`);
+    } else partes.push('<b>Nenhuma conta em atraso</b> — tudo em dia');
+    partes.push(nHoje ? `<b>${nHoje} vencimento${nHoje > 1 ? 's' : ''} hoje</b>` : 'nenhum vencimento hoje');
+    elRes.innerHTML = partes.join(' e ') + '.';
+  }
+
+  // ── Saldo previsto 30 dias ──
+  const boxSaldo = document.getElementById('ini-saldo-box');
+  if (vePag && veRec) {
+    boxSaldo.style.display = '';
+    const s30 = soma(rec.filter(ate(em30))) - soma(pag.filter(ate(em30)));
+    const elS = document.getElementById('ini-saldo');
+    elS.textContent = (s30 > 0 ? '+ ' : '') + fmtBRL(s30);
+  } else boxSaldo.style.display = 'none';
+
+  // ── Cartões de indicadores ──
+  const ico = {
+    pagar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="8 7 17 7 17 16"/></svg>',
+    receber: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="7" x2="7" y2="17"/><polyline points="16 17 7 17 7 8"/></svg>',
+    alerta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
+  };
+  const tipoSel = (document.getElementById('ini-f-tipo') || {}).value || '';
+  if (!_iniAba) _iniAba = (pagAtr.length + recAtr.length) ? 'atrasadas' : (vePag ? 'pagar' : 'receber');
+  if (_iniAba === 'pagar' && !vePag) _iniAba = veRec ? 'receber' : 'atrasadas';
+  if (_iniAba === 'receber' && !veRec) _iniAba = vePag ? 'pagar' : 'atrasadas';
+
+  const kpi = (cor, fundo, icone, lbl, val, sub, onclick, sel) =>
+    `<div class="ini-kpi${sel ? ' sel' : ''}" style="--k:${cor};--kb:${fundo}" onclick="${onclick}">
+      <div class="ini-kpi-top"><div class="ini-kpi-lbl">${lbl}</div><div class="ini-kpi-ico">${icone}</div></div>
+      <div class="ini-kpi-val" title="${val}">${val}</div><div class="ini-kpi-sub">${sub}</div></div>`;
+  const cards = [];
+  if (vePag) {
+    const n7 = pag.filter(ate(em7)).length;
+    cards.push(kpi('#ea580c', '#fff1e6', ico.pagar, 'A pagar', fmtBRL(soma(pagAv)),
+      `<b>${pagAv.length}</b> parcela${pagAv.length !== 1 ? 's' : ''} · <b>${n7}</b> em 7 dias`, "iniAbrirAba('pagar')", _iniAba === 'pagar'));
+  }
+  if (veRec) {
+    const n7 = rec.filter(ate(em7)).length;
+    cards.push(kpi('#16a34a', '#dcfce7', ico.receber, 'A receber', fmtBRL(soma(recAv)),
+      `<b>${recAv.length}</b> parcela${recAv.length !== 1 ? 's' : ''} · <b>${n7}</b> em 7 dias`, "iniAbrirAba('receber')", _iniAba === 'receber'));
+  }
+  if (vePag) cards.push(kpi('#dc2626', '#fee2e2', ico.alerta, 'Pagar em atraso', fmtBRL(soma(pagAtr)),
+    `<b>${pagAtr.length}</b> parcela${pagAtr.length !== 1 ? 's' : ''} vencida${pagAtr.length !== 1 ? 's' : ''}`, "iniAbrirAba('atrasadas','pagar')", _iniAba === 'atrasadas' && tipoSel === 'pagar'));
+  if (veRec) cards.push(kpi('#b91c1c', '#fef2f2', ico.alerta, 'Receber em atraso', fmtBRL(soma(recAtr)),
+    `<b>${recAtr.length}</b> parcela${recAtr.length !== 1 ? 's' : ''} vencida${recAtr.length !== 1 ? 's' : ''}`, "iniAbrirAba('atrasadas','receber')", _iniAba === 'atrasadas' && tipoSel === 'receber'));
+  const elK = document.getElementById('ini-kpis');
+  elK.style.display = cards.length ? '' : 'none';
+  elK.style.gridTemplateColumns = cards.length && cards.length < 4 ? `repeat(${cards.length},minmax(0,1fr))` : '';
+  elK.innerHTML = cards.join('');
+
+  const tb = document.getElementById('ini-tbody');
+  const elRod = document.getElementById('ini-rodape');
+  const elTabs = document.getElementById('ini-tabs');
+  if (!vePag && !veRec) {
+    elTabs.innerHTML = '';
+    tb.innerHTML = '<tr><td colspan="7"><div class="ini-vazio"><div class="ini-vazio-ico">🔒</div>Seu perfil não tem acesso às telas de Contas a Pagar ou a Receber.</div></td></tr>';
+    elRod.innerHTML = '';
+    return;
+  }
+
+  // ── Filtros ──
+  const periodo = (document.getElementById('ini-f-periodo') || {}).value || '';
+  const busca = ((document.getElementById('ini-f-busca') || {}).value || '').trim().toLowerCase();
+  const _dh = new Date(hoje + 'T12:00:00');
+  const fimMes = hoje.slice(0, 8) + String(new Date(_dh.getFullYear(), _dh.getMonth() + 1, 0).getDate()).padStart(2, '0');
+  const okBusca = x => !busca || (x.nome + ' ' + x.item + ' ' + x.nf).toLowerCase().includes(busca);
+  const okPeriodo = x => {
+    if (!periodo) return true;
+    if (!x.venc) return false;
+    if (periodo === 'hoje') return x.venc === hoje;
+    if (periodo === 'mes') return x.venc <= fimMes;
+    return x.venc <= _iniSomaDias(hoje, Number(periodo));
+  };
+  const listaAtr = pagAtr.concat(recAtr).filter(x => (!tipoSel || x.tipo === tipoSel) && okBusca(x));
+  const listaPag = pagAv.filter(x => okPeriodo(x) && okBusca(x));
+  const listaRec = recAv.filter(x => okPeriodo(x) && okBusca(x));
+
+  const tab = (id, cls, rot, n) => `<button class="ini-tab ${cls}${_iniAba === id ? ' on' : ''}" onclick="iniAbrirAba('${id}')">${rot}<span class="ini-cnt">${n}</span></button>`;
+  elTabs.innerHTML = tab('atrasadas', 't-atr', '⚠️ Atrasadas', listaAtr.length)
+    + (vePag ? tab('pagar', 't-pag', 'A Pagar', listaPag.length) : '')
+    + (veRec ? tab('receber', 't-rec', 'A Receber', listaRec.length) : '');
+  const selTipo = document.getElementById('ini-f-tipo'), selPer = document.getElementById('ini-f-periodo');
+  selTipo.style.display = (_iniAba === 'atrasadas' && vePag && veRec) ? '' : 'none';
+  selPer.style.display = _iniAba === 'atrasadas' ? 'none' : '';
+
+  let lista = _iniAba === 'atrasadas' ? listaAtr : (_iniAba === 'pagar' ? listaPag : listaRec);
+  lista = lista.slice().sort((a, b) => (a.venc || '9999-99-99').localeCompare(b.venc || '9999-99-99') || b.saldo - a.saldo);
+
+  if (!lista.length) {
+    const msg = _iniAba === 'atrasadas'
+      ? (busca ? 'Nenhuma conta atrasada encontrada para essa busca.' : 'Nenhuma conta em atraso. Tudo em dia! 🎉')
+      : 'Nenhuma conta em aberto para esse período.';
+    tb.innerHTML = `<tr><td colspan="7"><div class="ini-vazio"><div class="ini-vazio-ico">${_iniAba === 'atrasadas' && !busca ? '✅' : '📭'}</div>${msg}</div></td></tr>`;
+  } else {
+    const svgEd = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
+    const svgOk = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+    const svgDel = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
+    tb.innerHTML = lista.slice(0, INI_MAX_LINHAS).map(x => {
+      let sit;
+      if (!x.venc) sit = '<span class="badge badge-gray">Sem data</span>';
+      else if (x.venc < hoje) { const d = _iniDias(x.venc, hoje); sit = `<span class="badge badge-red">Atrasada há ${d} dia${d > 1 ? 's' : ''}</span>`; }
+      else if (x.venc === hoje) sit = '<span class="badge badge-yellow">Vence hoje</span>';
+      else { const d = _iniDias(hoje, x.venc); sit = d <= 7 ? `<span class="badge badge-yellow">Vence em ${d} dia${d > 1 ? 's' : ''}</span>` : '<span class="badge badge-green">Em dia</span>'; }
+      const tipo = x.tipo === 'pagar' ? '<span class="ini-tipo pg">↗ Pagar</span>' : '<span class="ini-tipo rc">↙ Receber</span>';
+      const sub = [x.item, x.nf ? 'NF ' + x.nf : ''].filter(Boolean).map(_iniEsc).join(' · ');
+      const valor = x.baixas > 0
+        ? `${fmtBRL(x.saldo)}<div class="ini-sub">de ${fmtBRL(x.valor)} · recebido ${fmtBRL(x.baixas)}</div>`
+        : fmtBRL(x.valor);
+      let acoes;
+      if (x.cartaoFatura) {
+        acoes = `<button class="ini-btn" onclick="fecharInicio();ccIrParaFatura('${x.cartaoFatura}')" title="A fatura é paga e alterada na tela do cartão">💳 Ver fatura</button>`;
+      } else {
+        const ed = x.tipo === 'pagar' ? `editLancamento('${x.lancId}')` : `editLancReceber('${x.lancId}')`;
+        const bx = x.tipo === 'pagar' ? `marcarPago('${x.lancId}', ${x.parcIdx})` : `marcarRecebido('${x.lancId}', ${x.parcIdx})`;
+        acoes = `<button class="ini-btn" onclick="${ed}" title="Editar lançamento">${svgEd} Editar</button>`
+          + `<button class="ini-btn ok" onclick="${bx}" title="${x.tipo === 'pagar' ? 'Marcar como pago' : 'Marcar como recebido'}">${svgOk} ${x.tipo === 'pagar' ? 'Pagar' : 'Receber'}</button>`
+          + `<button class="ini-btn del" onclick="iniExcluir('${x.tipo}','${x.lancId}',${x.parcIdx})" title="Excluir">${svgDel} Excluir</button>`;
+      }
+      return `<tr>
+        <td>${tipo}</td>
+        <td><div class="ini-nome">${_iniEsc(x.nome)}</div>${sub ? `<div class="ini-sub">${sub}</div>` : ''}</td>
+        <td style="font-family:DM Mono,monospace">${x.parcIdx}/${x.totalParc}</td>
+        <td style="white-space:nowrap">${fmtDate(x.venc)}</td>
+        <td>${sit}</td>
+        <td class="ini-val">${valor}</td>
+        <td><div class="ini-acoes">${acoes}</div></td>
+      </tr>`;
+    }).join('');
+  }
+
+  const total = soma(lista);
+  const mostrando = Math.min(lista.length, INI_MAX_LINHAS);
+  const links = [];
+  if (vePag && _iniAba !== 'receber') links.push(`<button class="ini-link" onclick="iniIrPara('apagar')">Abrir Contas a Pagar →</button>`);
+  if (veRec && _iniAba !== 'pagar') links.push(`<button class="ini-link" onclick="iniIrPara('areceber')">Abrir Contas a Receber →</button>`);
+  elRod.innerHTML = `<span>${lista.length > INI_MAX_LINHAS ? `Mostrando ${mostrando} de ${lista.length} contas` : `${lista.length} conta${lista.length !== 1 ? 's' : ''}`} · Total: <b>${fmtBRL(total)}</b></span><span style="display:flex;gap:14px">${links.join('')}</span>`;
+}
+
+// ── Excluir ──
+let _iniExcl = null;
+function iniExcluir(tipo, lancId, parcIdx) {
+  const l = (tipo === 'pagar' ? db.lancamentos : db.lancreceber).find(x => x.id === lancId);
+  if (!l) { alert('Lançamento não encontrado.'); return; }
+  const n = l.parcelas || 1;
+  if (n <= 1) { iniExcluirExec(tipo, lancId, parcIdx, 'tudo'); return; }
+  _iniExcl = { tipo, lancId, parcIdx };
+  const quem = tipo === 'pagar' ? getFornNome(l.forn) : getClienteNome(l.cliente);
+  document.getElementById('ini-excl-desc').textContent = `${quem || '—'} · parcela ${parcIdx} de ${n} · total do lançamento ${fmtBRL(l.valor || 0)}`;
+  document.getElementById('ini-excl-sub-parc').textContent = `O lançamento passa a ter ${n - 1} parcela(s).`;
+  document.getElementById('ini-excl-sub-tudo').textContent = `Remove as ${n} parcelas, inclusive as já ${tipo === 'pagar' ? 'pagas' : 'recebidas'}.`;
+  openModal('modal-ini-excluir');
+}
+async function iniExcluirConfirmar(modo) {
+  const x = _iniExcl; _iniExcl = null;
+  closeModal('modal-ini-excluir');
+  if (x) await iniExcluirExec(x.tipo, x.lancId, x.parcIdx, modo);
+}
+async function iniExcluirExec(tipo, lancId, parcIdx, modo) {
+  try {
+    if (modo === 'parcela') await excluirParcela(tipo, lancId, parcIdx);
+    else if (tipo === 'pagar') await deleteLancamento(lancId);
+    else await deleteLancReceber(lancId);
+  } catch (e) { console.error('[INÍCIO] Falha ao excluir', e); alert('❌ Não foi possível excluir. Tente novamente.'); }
+  if (typeof bumpDbVer === 'function') bumpDbVer();
+  renderInicio();
+}
+
+// Quando qualquer tela grava algo (editar, pagar, receber, excluir…), ela
+// chama estes renders; aproveitamos para atualizar a tela inicial se estiver aberta.
+['renderApagar', 'renderAReceber', 'renderPagas', 'renderRecebido', 'renderLancamentos',
+ 'renderLancReceber', 'renderCobranca', 'renderCustosFixos', 'renderDashboard'].forEach(nome => {
+  const orig = window[nome];
+  if (typeof orig !== 'function') return;
+  window[nome] = function () { const r = orig.apply(this, arguments); _iniAgendar(); return r; };
+});
 </script>
 </body>
 </html>
