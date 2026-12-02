@@ -7880,6 +7880,7 @@ async function updateLancamento() {
   }
   const _empEdit = empresaDoForm('edit-empresa');
   if (_empEdit === null) return;
+  const _cfValorAntes = (parseFloat(l.valor) || 0) / (l.parcelas || 1);   // valor-base antes da edição
   l.empresa_id = _empEdit || null;
   l.dtcompra = document.getElementById('edit-dtcompra').value;
   l.dtprev = document.getElementById('edit-dtprev').value;
@@ -7933,7 +7934,7 @@ async function updateLancamento() {
   }, `?id=eq.${l.id}`);
   if (!okU) { alert('❌ Não foi possível salvar a edição no banco de dados.' + sbErroMsg()); return; }
   window._cfUltimosGerados = 0;
-  const okCfE = await cfSalvarNoBanco(l.id, ehCustoFixoEdit, _vigTemp.edit);
+  const okCfE = await cfSalvarNoBanco(l.id, ehCustoFixoEdit, _vigTemp.edit, null, _cfValorAntes);
   if (!okCfE) alert('⚠ O lançamento foi salvo, mas o custo fixo/vigências não puderam ser gravados.' + sbErroMsg());
   else if (window._cfUltimosGerados) alert(`✅ Custo fixo: ${window._cfUltimosGerados} lançamento(s) mensal(is) gerado(s) em Contas a Pagar, conforme a vigência.`);
   // Se a empresa foi trocada para uma diferente da ativa no seletor, o
@@ -17832,7 +17833,11 @@ function cfOcorrenciasMensais(vigencias, valorPadrao) {
   });
   return out;
 }
-async function cfSincronizarLancamentos(orig, ativo, vigencias, geradosAntes) {
+// [CORREÇÃO] "antes" = { vigencias, valorPadrao } de antes da edição. O valor de um
+// mês já gerado só é reajustado se a vigência daquele mês mudou E o mês ainda está
+// com o valor antigo. Valores alterados à mão em qualquer mês são respeitados —
+// antes eram sobrescritos ao salvar o lançamento-base e na abertura do sistema.
+async function cfSincronizarLancamentos(orig, ativo, vigencias, geradosAntes, antes) {
   const gerados = (geradosAntes || []).map(g => Object.assign({}, g));
   // Situação real no banco dos meses já gerados
   const ids = gerados.map(g => g.lancId).filter(Boolean);
@@ -17847,6 +17852,9 @@ async function cfSincronizarLancamentos(orig, ativo, vigencias, geradosAntes) {
   const mesOrig = (orig.dtcompra || '').slice(0, 7);
   const porMes = {};
   desejado.forEach(o => { const k = o.data.slice(0, 7); if (k !== mesOrig && !porMes[k]) porMes[k] = o; });
+  const porMesAntes = {};
+  if (antes) cfOcorrenciasMensais(antes.vigencias || [], antes.valorPadrao || 0)
+    .forEach(o => { const k = o.data.slice(0, 7); if (!porMesAntes[k]) porMesAntes[k] = o; });
 
   const novos = [];
   // 1. Meses já gerados: excluir os que saíram (se não pagos), ajustar valor
@@ -17862,7 +17870,10 @@ async function cfSincronizarLancamentos(orig, ativo, vigencias, geradosAntes) {
       }
       continue;
     }
-    if (!pago && Math.abs((parseFloat(reg.valor) || 0) - alvo.valor) > 0.005) {
+    const valAtual = parseFloat(reg.valor) || 0;
+    const antigo = porMesAntes[g.mes];
+    const intocado = antigo && Math.abs(valAtual - antigo.valor) <= 0.005;
+    if (!pago && intocado && Math.abs(valAtual - alvo.valor) > 0.005) {
       const ok = await sbFetch('lancamentos', 'PATCH', { valor: alvo.valor }, `?id=eq.${encodeURIComponent(g.lancId)}`);
       if (ok) { const m = db.lancamentos.find(x => x.id === g.lancId); if (m) m.valor = alvo.valor; }
     }
@@ -17912,11 +17923,14 @@ async function cfGerarPendentes() {
 }
 
 // ── Gravação (tabela `config`) ─────────────────────────────────────────
-async function cfSalvarNoBanco(lancId, ativo, vigencias, lancObj) {
+async function cfSalvarNoBanco(lancId, ativo, vigencias, lancObj, valorPadraoAntes) {
   const key = CF_CONFIG_PREFIX + lancId;
   const filtro = `?key=eq.${encodeURIComponent(key)}`;
   const orig = lancObj || db.lancamentos.find(x => x.id === lancId);
   const dadosAntes = cfDadosDoLanc(lancId) || {};
+  // Situação anterior (vigências e valor-base) para só reajustar meses não alterados à mão.
+  const antes = orig ? { vigencias: dadosAntes.vigencias || [],
+    valorPadrao: valorPadraoAntes != null ? valorPadraoAntes : (parseFloat(orig.valor) || 0) / (orig.parcelas || 1) } : null;
   if (!ativo) {
     // Desmarcou / excluiu: tira os meses gerados que ainda não foram pagos
     if (orig && (dadosAntes.gerados || []).length) await cfSincronizarLancamentos(orig, false, [], dadosAntes.gerados);
@@ -17926,7 +17940,7 @@ async function cfSalvarNoBanco(lancId, ativo, vigencias, lancObj) {
   }
   const payload = { ativo: true, vigencias: vigOrdenar(vigencias || []) };
   if (orig) {
-    const sync = await cfSincronizarLancamentos(orig, true, payload.vigencias, dadosAntes.gerados);
+    const sync = await cfSincronizarLancamentos(orig, true, payload.vigencias, dadosAntes.gerados, antes);
     if (sync) { payload.gerados = sync.gerados; window._cfUltimosGerados = sync.novos; }
     else payload.gerados = dadosAntes.gerados || [];
   }
